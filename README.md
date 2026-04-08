@@ -37,7 +37,8 @@ app/
     │   └── DatabaseHelper.kt       ← CRUD con SQLite
     └── ui/
         ├── MainActivity.kt         ← Pantalla principal con lista y filtros
-        ├── AddEditActivity.kt      ← Formulario crear / editar
+        ├── AddEditActivity.kt      ← Formulario crear / editar y config. de alarmas
+        ├── AlertReceiver.kt        ← Interceptor para disparar notificaciones
         └── HealthEventAdapter.kt   ← Adapter del RecyclerView
 ```
 
@@ -55,7 +56,9 @@ Cada evento de salud contiene los siguientes campos:
 | `category` | String | Médico / Dieta / Síntomas |
 | `date` | String | Fecha en formato YYYY-MM-DD |
 | `status` | String | Activo / En mejora / Resuelto |
-
+| `alertEnabled` | Boolean | Indica si el evento tiene una alarma activa | 
+| `alertType` | String |Tipo de antelación (ej. "minutos antes") |
+| `alertAmount` | Int |Valor numérico del tiempo de antelación |
 ---
 
 ## ⚙️ Operaciones CRUD
@@ -64,8 +67,8 @@ Cada evento de salud contiene los siguientes campos:
 |---|---|
 | **Create** | Registrar un nuevo evento desde el botón ➕ |
 | **Read** | Ver el historial completo o filtrado por categoría |
-| **Update** | Editar un registro existente para actualizar su estado |
-| **Delete** | Eliminar un registro con confirmación mediante AlertDialog |
+| **Update** | Editar un registro existente para actualizar su estado o reprogramar su alerta|
+| **Delete** | Eliminar un registro con confirmación mediante AlertDialog y cancelar alertas pendientes |
 
 ---
 
@@ -81,6 +84,8 @@ git clone https://github.com/JOONIE-16/K9HealthLog.git
 3. Sincroniza Gradle (**Sync Now**).
 
 4. Ejecuta la app en un emulador o dispositivo físico con **API 26+**.
+
+Nota sobre notificaciones: En dispositivos con Android 12+ se requiere el permiso de Alarmas Exactas, y en Android 13+ el permiso de Notificaciones (gestionados automáticamente en el Manifest). En capas de personalización agresivas con la batería (como MIUI/HyperOS), se recomienda dar permisos de "Inicio automático" a la app.
 
 ---
 
@@ -101,6 +106,9 @@ MainActivity
   ├── FAB ➕ → AddEditActivity (modo Crear)
   ├── Botón ✏️ → AddEditActivity (modo Editar)
   └── Botón 🗑️ → AlertDialog de confirmación → eliminar
+
+Proceso en Segundo Plano (AlertReceiver)
+  └── AlarmManager detona evento → Construye NotificationCompat → Muestra alerta al usuario
 ```
 
 ---
