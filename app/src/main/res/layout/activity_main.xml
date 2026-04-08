@@ -28,7 +28,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:src="@android:drawable/ic_input_add"
-            app:backgroundTint="#FF6B35" />
+            app:backgroundTint="#FF6B35"
+            app:fabSize="auto" />
     </LinearLayout>
 
     <HorizontalScrollView

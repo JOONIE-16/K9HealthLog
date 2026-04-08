@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5">
+    android:background="#F5F5F5"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -10,171 +12,210 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Título -->
         <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Título del evento"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+            app:hintTextColor="#757575">
+
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etTitle"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:textColor="#212121" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Descripción -->
         <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Descripción detallada"
             android:layout_marginTop="12dp"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+            android:hint="Descripción detallada"
+            app:hintTextColor="#757575">
+
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="top"
                 android:minLines="3"
-                android:gravity="top" />
+                android:textColor="#212121" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Categoría -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Categoría"
             android:layout_marginTop="16dp"
-            android:textStyle="bold"/>
+            android:text="Categoría"
+            android:textColor="#212121"
+            android:textStyle="bold" />
 
         <RadioGroup
             android:id="@+id/rgCategory"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
+
             <RadioButton
                 android:id="@+id/rbMedico"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="🩺 Médico"
-                android:layout_marginEnd="16dp"/>
+                android:textColor="#212121"
+                android:textSize="12sp" />
+
             <RadioButton
                 android:id="@+id/rbDieta"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="🥩 Dieta"
-                android:layout_marginEnd="16dp"/>
+                android:textColor="#212121"
+                android:textSize="12sp" />
+
             <RadioButton
                 android:id="@+id/rbSintomas"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="⚠️ Síntomas"/>
+                android:layout_weight="1"
+                android:text="⚠️ Síntomas"
+                android:textColor="#212121"
+                android:textSize="12sp" />
         </RadioGroup>
 
-        <!-- Estado -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Estado"
             android:layout_marginTop="16dp"
-            android:textStyle="bold"/>
+            android:text="Estado"
+            android:textColor="#212121"
+            android:textStyle="bold" />
 
         <Spinner
             android:id="@+id/spStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"/>
+            android:layout_marginTop="4dp"
+            android:minHeight="48dp"/>
 
-        <!-- Fecha -->
-        <com.google.android.material.textfield.TextInputLayout
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Fecha (YYYY-MM-DD)"
             android:layout_marginTop="12dp"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etDate"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="date"/>
-        </com.google.android.material.textfield.TextInputLayout>
+            android:orientation="horizontal">
 
-        <!-- ── SECCIÓN ALERTAS ─────────────────────────── -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:hint="Fecha"
+                app:hintTextColor="#757575">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="false"
+                    android:textColor="#212121" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:hint="Hora"
+                app:hintTextColor="#757575">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="false"
+                    android:textColor="#212121" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="🔔 Alerta"
             android:layout_marginTop="24dp"
-            android:textStyle="bold"
-            android:textSize="16sp"/>
+            android:text="🔔 Alerta"
+            android:textColor="#212121"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
-        <!-- Switch activar alerta -->
         <com.google.android.material.switchmaterial.SwitchMaterial
             android:id="@+id/switchAlert"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="Activar notificación"
-            android:textSize="14sp"/>
+            android:textColor="#212121"
+            android:textSize="14sp" />
 
-        <!-- Contenedor opciones de alerta (se oculta si switch está off) -->
         <LinearLayout
             android:id="@+id/layoutAlertOptions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:orientation="vertical"
-            android:visibility="gone"
-            android:layout_marginTop="12dp">
+            android:visibility="gone">
 
-            <!-- Fila: cantidad + tipo (como Proton) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <!-- Cantidad -->
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginEnd="8dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    android:layout_weight="1">
+
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etAlertAmount"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="number"
-                        android:text="15"/>
+                        android:text="15"
+                        android:textColor="#212121" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Tipo de alerta -->
                 <Spinner
                     android:id="@+id/spAlertType"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="2"/>
+                    android:layout_weight="2" />
             </LinearLayout>
 
-            <!-- Resumen de la alerta -->
             <TextView
                 android:id="@+id/tvAlertSummary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
+                android:text="Se notificará 15 minutos antes del evento"
                 android:textColor="#757575"
-                android:textSize="12sp"
-                android:text="Se notificará 15 minutos antes del evento"/>
-
+                android:textSize="12sp" />
         </LinearLayout>
 
-        <!-- Botón guardar -->
         <Button
             android:id="@+id/btnSave"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Guardar registro"
             android:backgroundTint="#1A1A2E"
-            android:textColor="#FFFFFF"/>
+            android:text="Guardar registro"
+            android:textColor="#FFFFFF" />
 
     </LinearLayout>
 </ScrollView>
