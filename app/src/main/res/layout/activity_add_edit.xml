@@ -10,6 +10,7 @@
         android:orientation="vertical"
         android:padding="20dp">
 
+        <!-- Título -->
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -21,6 +22,7 @@
                 android:layout_height="wrap_content" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Descripción -->
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -35,6 +37,7 @@
                 android:gravity="top" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Categoría -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -47,22 +50,26 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
-            <RadioButton android:id="@+id/rbMedico"
+            <RadioButton
+                android:id="@+id/rbMedico"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="🩺 Médico"
                 android:layout_marginEnd="16dp"/>
-            <RadioButton android:id="@+id/rbDieta"
+            <RadioButton
+                android:id="@+id/rbDieta"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="🥩 Dieta"
                 android:layout_marginEnd="16dp"/>
-            <RadioButton android:id="@+id/rbSintomas"
+            <RadioButton
+                android:id="@+id/rbSintomas"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="⚠️ Síntomas"/>
         </RadioGroup>
 
+        <!-- Estado -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -76,6 +83,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"/>
 
+        <!-- Fecha -->
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -89,6 +97,76 @@
                 android:inputType="date"/>
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- ── SECCIÓN ALERTAS ─────────────────────────── -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🔔 Alerta"
+            android:layout_marginTop="24dp"
+            android:textStyle="bold"
+            android:textSize="16sp"/>
+
+        <!-- Switch activar alerta -->
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/switchAlert"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Activar notificación"
+            android:textSize="14sp"/>
+
+        <!-- Contenedor opciones de alerta (se oculta si switch está off) -->
+        <LinearLayout
+            android:id="@+id/layoutAlertOptions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:layout_marginTop="12dp">
+
+            <!-- Fila: cantidad + tipo (como Proton) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <!-- Cantidad -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etAlertAmount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:text="15"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Tipo de alerta -->
+                <Spinner
+                    android:id="@+id/spAlertType"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"/>
+            </LinearLayout>
+
+            <!-- Resumen de la alerta -->
+            <TextView
+                android:id="@+id/tvAlertSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="#757575"
+                android:textSize="12sp"
+                android:text="Se notificará 15 minutos antes del evento"/>
+
+        </LinearLayout>
+
+        <!-- Botón guardar -->
         <Button
             android:id="@+id/btnSave"
             android:layout_width="match_parent"
